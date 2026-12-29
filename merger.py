@@ -171,8 +171,7 @@ def merge_clips(videolist: list[os.PathLike[str]], outputfile, merge_2_audio_tra
     # PREPARATION PART
     outputdirectory = os.path.dirname(outputfile)
 
-    videoname = os.path.basename(videolist[0]).split(" - ")[0].replace(" ", "_").replace(".", "_").replace("'", "") + ".mp4"
-    outputfilepath = outputdirectory+"\\"+videoname
+    outputfilepath = os.fspath(outputfile)
     ffmpeg_input_file_path = outputdirectory + "\\__input.txt"
     subfilepath = outputdirectory+f"\\subtitles\\"+os.path.basename(videolist[0])+".srt"
     logfilepath = outputdirectory+f"\\logs\\ffmpeglog_{dt.datetime.now().strftime("%Y_%m_%d")}.txt"

@@ -1,3 +1,4 @@
+import argparse
 import sys
 
 from merger import *
@@ -78,39 +79,26 @@ def strip_folder_name_from_merged_clips(videolist: list[str], working_directory:
         newname = re.search(r"^.*(\d{4}_\d{2}_\d{2}\.mp4)$", os.path.basename(i)).group(1)
         os.rename(os.path.basename(i), newname)
 
-def main():
-    multiple_audio_track_clips = []
-    multiple_audio_track_clips_dates = []
-    with open("tmp_clip_has_multiple_audio_tracks.txt", "r") as f:
-        lines = f.read().split("\n")
-        for i in lines:
-            # if clip has multiple audio tracks
-            if "True" in i:
-                i = re.sub("^\"(.*)\" .*$", "\\1", i)
-                multiple_audio_track_clips.append(i)
-                multiple_audio_track_clips_dates.append(get_date(i))
-    unique_multiple_audio_track_clips_dates = list(set(multiple_audio_track_clips_dates))
-    unique_multiple_audio_track_clips_dates.sort()
-    unique_multiple_audio_track_clips_dates_str = []
-    for i in unique_multiple_audio_track_clips_dates:
-        unique_multiple_audio_track_clips_dates_str.append(i.strftime("%Y.%m.%d"))
-    videolist = get_all_videos_in_subfolders(VIDEOSFROM)
-    unique_dates = get_unique_dates(videolist)
-    videossplitbydate = []
-    for i in unique_dates:
-        i_datetime = dt.datetime.strptime(i, "%Y.%m.%d")
-        if STARTDATE < i_datetime < ENDDATE:
-            videossplitbydate.append(get_videos_by_date(videolist, i))
-    tmp = []
-    for i in videossplitbydate:
-        tmp.extend(i)
-    with tqdm(videossplitbydate, file=sys.stdout, position=0, leave=True) as mytqdm:
-        for i in mytqdm:
-            videoname = os.path.basename(i[0]).split(" - ")[0].replace(" ", "_").replace(".", "_").replace("'", "") + ".mp4"
-            mytqdm.set_description(videoname)
-            outputfilepath = VIDEOSTO+videoname
-            merge_clips(i, outputfilepath, merge_2_audio_tracks=False, audio_encoding="aac", video_encoding="av1_nvenc")
-            tqdm.write(videoname)
+def main(argv=None):
+    parser = argparse.ArgumentParser(description="Merge video clips into one MP4 file.", prog="mergeclips")
+    parser.add_argument("clips", nargs="+", help="Input video clips, in merge order")
+    parser.add_argument("-o", "--output", required=True, help="Output video path")
+    if argv is None:
+        argv = sys.argv[1:]
+    if not argv:
+        parser.print_help()
+        return 0
+    args = parser.parse_args(argv)
+
+    missing_clips = [clip for clip in args.clips if not os.path.isfile(clip)]
+    if missing_clips:
+        parser.error("input file(s) not found: " + ", ".join(missing_clips))
+
+    output_path = os.path.abspath(args.output)
+    os.makedirs(os.path.dirname(output_path), exist_ok=True)
+    merge_clips(args.clips, output_path, merge_2_audio_tracks=False,
+                audio_encoding="aac", video_encoding="av1_nvenc")
+    return 0
 
 if __name__ == "__main__":
     main()

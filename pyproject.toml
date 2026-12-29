@@ -1,7 +1,7 @@
 [project]
-name = "videomerger-idea"
-version = "0.1.0"
-description = "Add your description here"
+name = "mergeclips"
+version = "1.0.1"
+description = "A tool that allows you to merge multiple videos effortlessly into a single file"
 requires-python = ">=3.14"
 dependencies = [
     "opencv-python==5.1.0.95",
@@ -11,3 +11,13 @@ dependencies = [
     "srt>=3.5.3",
     "tqdm==4.70.2",
 ]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+py-modules = ["main", "merger"]
+
+[project.scripts]
+mergeclips = "main:main"
