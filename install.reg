@@ -1,9 +1,0 @@
-Windows Registry Editor Version 5.00
-
-[HKEY_CLASSES_ROOT\SystemFileAssociations\.mp4\shell\ProcessMP4s]
-@="Process Selected MP4s"
-"Icon"="C:\\Path\\To\\python.exe,0"
-"MultiSelectModel"="Player"
-
-[HKEY_CLASSES_ROOT\SystemFileAssociations\.mp4\shell\ProcessMP4s\command]
-@="\"C:\\Path\\To\\python.exe\" \"C:\\Path\\To\\your_script.py\" %*"
