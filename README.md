@@ -30,7 +30,7 @@ Pull requests are welcome.
 
 ---
 
-## TODO:
+## TODO
 
 ### General
 - install script for Windows that adds a context menu option for selected videos in file explorer
@@ -43,7 +43,7 @@ Pull requests are welcome.
 > [!NOTE]
 > **Default values are bold**
 
-#### General parameters:
+#### General parameters
 - save metadata files: **false**
 - save subtitles files: **false**
 - save logs: **false**
@@ -53,7 +53,7 @@ Pull requests are welcome.
 #### Logging parameters
 - date format: **"[%Y/%m/%d %H:%M:%S]"**
 
-#### FFmpeg parameters:
+#### FFmpeg parameters
 - encoding
   - text value that depends on FFmpeg's built-in parameters (see [details](#a-bit-of-an-issue))
 - audio bitrate
@@ -62,7 +62,7 @@ Pull requests are welcome.
   - N notation (192000, 256000...)
 - video bitrate (omitted unless specified by user. default: whatever FFmpeg chooses)
 
-#### Encoding parameters:
+#### Encoding parameters
 - quality (default: whatever FFmpeg chooses)
 - crf
 - preset
