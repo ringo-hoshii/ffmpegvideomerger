@@ -4,6 +4,11 @@ import sys
 from merger import *
 from tqdm import tqdm
 from typing_extensions import deprecated
+from importlib.metadata import version, PackageNotFoundError
+
+APPNAME = "ffmpegvideomerger"
+APPPYPINAME = "mergeclips"
+APPAUTHOR = "wantapples"
 
 # USER-DEFINED CONSTANTS:
 
@@ -85,9 +90,15 @@ def strip_folder_name_from_merged_clips(videolist: list[str], working_directory:
         os.rename(os.path.basename(i), newname)
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description="Merge video clips into one MP4 file.", prog="mergeclips")
+    try:
+        __version__ = version(APPPYPINAME)
+    except PackageNotFoundError:
+        __version__ = "unknown"
+
+    parser = argparse.ArgumentParser(description="Merge video clips into one MP4 file.", prog="mergeclips", epilog=f"Version: {__version__}\n")
     parser.add_argument("clips", nargs="+", help="Input video clips, in merge order")
     parser.add_argument("-o", "--output", required=False, help="Output video path")
+    parser.add_argument("-v", "--version", action="version", version=__version__)
 
     if argv is None:
         argv = sys.argv[1:]
