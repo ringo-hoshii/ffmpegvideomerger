@@ -106,11 +106,12 @@ def main(argv=None):
             args.clips[i] = os.path.join(SCRIPT_WORKING_DIRECTORY, args.clips[i])
 
     output_path = None
-    if args.output and os.path.isabs(args.output):
-        output_path = args.output
+    if args.output:
+        if os.path.isabs(args.output):
+            output_path = args.output
+        else:
+            output_path = os.path.join(VIDEOSTO, args.output)
     else:
-        output_path = VIDEOSTO
-    if not args.output:
         indexfile = os.path.join(VIDEOSTO, "index.txt")
         last_index = None
         filecontents = ""
