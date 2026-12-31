@@ -5,10 +5,7 @@ description = "A tool that allows you to merge multiple videos effortlessly into
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
-    "opencv-python==5.1.0.95",
-    "psutil>=7.2.2",
     "pymediainfo==8.0.0",
-    "pywebview>=6.2.1",
     "srt>=3.5.3",
     "tqdm==4.70.2",
     "typing-extensions>=4.16.0",
