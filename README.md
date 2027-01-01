@@ -30,6 +30,21 @@ Pull requests are welcome.
 
 ---
 
+# For developers
+
+## Installation
+```bash
+git clone https://github.com/ringo-hoshii/ffmpegvideomerger && cd ffmpegvideomerger && pip install -e .
+```
+
+## In case something doesn't work try
+
+```bash
+pip install -e .
+```
+
+It will pull the latest dependencies. If you're sure the problem is not on your end check existing issues and if there is no issue matching your circumstances create a new one and I will look at it as soon as I'm able to.
+
 ## TODO
 
 ### General
